@@ -1,0 +1,114 @@
+﻿<section id="appointment" class="appointment-hero">
+  <div class="badge">Lumière</div>
+  <div>
+    <p class="eyebrow">Book · Warsaw</p>
+    <h1>{{ language() === 'pl' ? 'Umów wizytę' : 'Book an appointment' }}</h1>
+    <p class="lead">
+      {{ language() === 'pl'
+        ? 'Wybierz termin, usługę i godzinę. Potwierdzimy rezerwację telefonicznie lub mailowo.'
+        : 'Pick your date, service, and preferred time. We will confirm by phone or email.' }}
+    </p>
+  </div>
+</section>
+
+<section class="booking">
+  <div class="card calendar">
+    <div class="calendar-head">
+      <div>
+        <p class="label">{{ language() === 'pl' ? 'Data wizyty' : 'Visit date' }}</p>
+        <h3>{{ monthLabel() }} {{ year() }}</h3>
+      </div>
+      <div class="cal-nav">
+        <button type="button" (click)="changeMonth(-1)">‹</button>
+        <button type="button" (click)="changeMonth(1)">›</button>
+      </div>
+    </div>
+
+    <div class="cal-grid cal-weekdays">
+      <span *ngFor="let day of (language() === 'pl'
+          ? ['Pn','Wt','Śr','Cz','Pt','So','Nd']
+          : ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'])">
+        {{ day }}
+      </span>
+    </div>
+
+    <div class="cal-grid cal-days">
+      <button
+        type="button"
+        *ngFor="let day of days()"
+        [class.muted]="!day.isCurrentMonth"
+        [class.today]="day.isToday"
+        [class.selected]="selectedDate()?.getTime() === day.date.getTime()"
+        [disabled]="day.isPast"
+        (click)="pickDate(day)"
+      >
+        {{ day.label }}
+      </button>
+    </div>
+
+    <label class="time-select">
+      <span>{{ language() === 'pl' ? 'Preferowana godzina' : 'Preferred time' }}</span>
+      <div class="chips">
+        <button
+          type="button"
+          *ngFor="let hour of ['10:00', '11:30', '13:00', '15:00', '17:30', '19:00']"
+          [class.active]="time() === hour"
+          (click)="setTime(hour)"
+        >
+          {{ hour }}
+        </button>
+      </div>
+    </label>
+  </div>
+
+  <div class="card services">
+    <div class="services-head">
+      <h3>{{ language() === 'pl' ? 'Wybierz usługę' : 'Select a service' }}</h3>
+      <p>{{ language() === 'pl' ? 'Każda karta posiada czas trwania i cenę.' : 'Each card includes duration and price.' }}</p>
+    </div>
+    <div class="service-grid">
+      <button
+        type="button"
+        class="service"
+        *ngFor="let service of services"
+        [class.active]="selectedService()?.name === service.name"
+        (click)="setService(service)"
+        [style.backgroundImage]="service.cover"
+      >
+        <div class="meta">
+          <p class="name">{{ service.name }}</p>
+          <p class="sub">{{ service.duration }} · {{ service.price }}</p>
+        </div>
+        <span class="check">✓</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="card confirmation">
+    <h3>{{ language() === 'pl' ? 'Podsumowanie' : 'Summary' }}</h3>
+    <div class="summary-row">
+      <span>{{ language() === 'pl' ? 'Usługa' : 'Service' }}</span>
+      <strong>{{ selectedService()?.name || (language() === 'pl' ? 'Nie wybrano' : 'Not selected') }}</strong>
+    </div>
+    <div class="summary-row">
+      <span>{{ language() === 'pl' ? 'Data' : 'Date' }}</span>
+      <strong>{{ formattedDate() }}</strong>
+    </div>
+    <div class="summary-row">
+      <span>{{ language() === 'pl' ? 'Godzina' : 'Time' }}</span>
+      <strong>{{ time() || '—' }}</strong>
+    </div>
+
+    <label>
+      <span>{{ language() === 'pl' ? 'Uwagi' : 'Notes' }}</span>
+      <textarea rows="3" [ngModel]="note()" (ngModelChange)="note.set($event)"></textarea>
+    </label>
+
+    <button type="button" class="submit" (click)="submit()">
+      {{ language() === 'pl' ? 'Wyślij rezerwację' : 'Send booking' }}
+    </button>
+    <p class="sent" *ngIf="sent()">
+      {{ language() === 'pl' ? 'Zgłoszenie wysłane (podgląd).' : 'Request sent (preview).' }}
+    </p>
+  </div>
+</section>

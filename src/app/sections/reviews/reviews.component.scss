@@ -1,0 +1,75 @@
+:host {
+  display: block;
+}
+
+.slider {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--stroke);
+  background: color-mix(in srgb, var(--surface-1) 95%, var(--surface-2));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 18%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+  padding: 1rem;
+  animation: marquee 24s linear infinite;
+}
+
+.review {
+  min-width: 280px;
+  max-width: 320px;
+  padding: 1rem;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--stroke) 75%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 90%, #ffffff) 0%, var(--surface-1) 100%);
+  box-shadow: 0 14px 30px color-mix(in srgb, #000 10%, transparent);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.name {
+  margin: 0;
+  font-weight: 700;
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 700;
+  color: var(--text);
+
+  .icon {
+    color: var(--gold);
+  }
+}
+
+.text {
+  margin: 0;
+  color: var(--muted-strong);
+  line-height: 1.6;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .track {
+    animation-duration: 18s;
+  }
+}

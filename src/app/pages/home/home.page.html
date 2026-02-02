@@ -1,0 +1,18 @@
+<app-hero
+  id="hero"
+  [content]="content().hero"
+  [language]="language()"
+  (ctaClick)="handleNavigate($event)"
+></app-hero>
+<app-about id="about" [content]="content().about" [label]="content().nav[1]?.label ?? ''"></app-about>
+<app-services
+  id="services"
+  [content]="content().services"
+  [label]="content().nav[2]?.label ?? ''"
+  [language]="language()"
+></app-services>
+<app-packages id="packages" [content]="content().packages" [label]="content().nav[3]?.label ?? ''"></app-packages>
+<app-team id="team" [content]="content().team" [label]="content().nav[4]?.label ?? ''"></app-team>
+<app-reviews id="reviews" [content]="content().reviews" [label]="content().nav[5]?.label ?? ''"></app-reviews>
+<app-faq id="faq" [content]="content().faq" [label]="content().nav[6]?.label ?? ''"></app-faq>
+<app-contact id="contact" [content]="content().contact" [label]="content().nav[7]?.label ?? ''"></app-contact>

@@ -1,0 +1,56 @@
+:host {
+  display: block;
+}
+
+.accordion {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.item {
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface-1) 95%, var(--surface-2));
+  box-shadow: 0 12px 26px color-mix(in srgb, #000 10%, transparent);
+  overflow: hidden;
+
+  &.open {
+    border-color: color-mix(in srgb, var(--gold) 60%, var(--stroke));
+  }
+}
+
+.trigger {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: none;
+  border: none;
+  text-align: left;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--stroke);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+}
+
+.panel {
+  overflow: hidden;
+  transition: max-height 220ms ease;
+  padding: 0 1rem;
+
+  p {
+    margin: 0 0 1rem;
+    color: var(--muted-strong);
+    line-height: 1.6;
+  }
+}

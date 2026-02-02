@@ -1,0 +1,54 @@
+:host {
+  display: block;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.member {
+  display: flex;
+  gap: 1rem;
+  padding: 1.2rem;
+  border-radius: 18px;
+  border: 1px solid var(--stroke);
+  background: color-mix(in srgb, var(--surface-1) 95%, var(--surface-2));
+  box-shadow: 0 14px 28px color-mix(in srgb, #000 10%, transparent);
+  transition: transform 180ms ease, box-shadow 220ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 36px color-mix(in srgb, #000 12%, transparent);
+  }
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--text), color-mix(in srgb, var(--gold) 70%, #ffffff));
+  color: var(--surface-1);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.name {
+  margin: 0 0 0.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.role {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+}
+
+.bio {
+  margin: 0;
+  color: var(--muted-strong);
+  line-height: 1.6;
+}

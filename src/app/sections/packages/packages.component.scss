@@ -1,0 +1,74 @@
+:host {
+  display: block;
+}
+
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.package {
+  position: relative;
+  padding: 1.4rem;
+  border-radius: 20px;
+  border: 1px solid var(--stroke);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 95%, #ffffff) 0%, var(--surface-1) 100%);
+  box-shadow: 0 16px 38px color-mix(in srgb, #000 12%, transparent);
+  display: grid;
+  gap: 0.6rem;
+  transition: transform 180ms ease, box-shadow 220ms ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 50px color-mix(in srgb, #000 14%, transparent);
+  }
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  .visits {
+    margin: 0;
+    color: var(--muted);
+  }
+}
+
+.price {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.description {
+  margin: 0;
+  color: var(--muted-strong);
+  line-height: 1.6;
+}
+
+.ghost {
+  margin-top: 0.4rem;
+  justify-self: flex-start;
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--stroke);
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms ease, background 200ms ease;
+
+  &:hover {
+    background: color-mix(in srgb, var(--text) 10%, transparent);
+    transform: translateY(-2px);
+  }
+}

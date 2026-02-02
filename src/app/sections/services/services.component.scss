@@ -1,0 +1,111 @@
+:host {
+  display: block;
+}
+
+.section {
+  margin-top: 1rem;
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.6rem;
+}
+
+.title-row {
+  display: grid;
+  gap: 0.5rem;
+  align-items: end;
+
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    max-width: 720px;
+    line-height: 1.6;
+  }
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.category {
+  padding: 1.4rem;
+  border-radius: 20px;
+  border: 1px solid var(--stroke);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 95%, #ffffff) 0%, var(--surface-1) 100%);
+  box-shadow: 0 20px 35px color-mix(in srgb, #000 10%, transparent);
+  display: grid;
+  gap: 1rem;
+
+  .category-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+
+    h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+
+    .chip {
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--gold) 15%, transparent);
+      border: 1px solid color-mix(in srgb, var(--gold) 65%, transparent);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+.services {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--stroke) 80%, transparent);
+  background: color-mix(in srgb, var(--surface-1) 95%, var(--surface-2));
+  transition: transform 180ms ease, box-shadow 220ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px color-mix(in srgb, #000 10%, transparent);
+  }
+
+  .name {
+    margin: 0 0 0.25rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .meta {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .price {
+    margin: 0;
+    font-weight: 700;
+    color: var(--text);
+  }
+}
+
+@media (max-width: 640px) {
+  .category {
+    padding: 1.1rem;
+  }
+}
